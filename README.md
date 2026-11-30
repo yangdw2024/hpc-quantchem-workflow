@@ -13,7 +13,7 @@
 | **skills.sh 生态** | `npx skills add yangdw2024/hpc-quantchem-workflow` |
 | **Windows 无 Node.js 一键脚本** | `irm https://raw.githubusercontent.com/yangdw2024/hpc-quantchem-workflow/main/scripts/install.ps1 \| iex` |
 | **macOS / Linux 无 Node.js 一键脚本** | `curl -fsSL https://raw.githubusercontent.com/yangdw2024/hpc-quantchem-workflow/main/scripts/install.sh \| bash` |
-| **离线压缩包** | 前往 [GitHub Releases](https://github.com/yangdw2024/hpc-quantchem-workflow/releases/latest) 下载 `hpc-quantchem-workflow-v1.0.0.zip` 解压到对应 Agent 的 `skills/` 目录 |
+| **离线压缩包** | 前往 [GitHub Releases](https://github.com/yangdw2024/hpc-quantchem-workflow/releases/latest) 下载 `hpc-quantchem-workflow-v1.0.1.zip` 解压到对应 Agent 的 `skills/` 目录 |
 
 ---
 
