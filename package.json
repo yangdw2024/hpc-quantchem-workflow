@@ -1,0 +1,68 @@
+{
+  "name": "@yangdw2024/hpc-quantchem-workflow",
+  "version": "1.0.0",
+  "description": "Zero-hardcoding DSH skill bundle & universal installer for SSH HPC clusters (SGE/Slurm/PBS), Gaussian 16, Multiwfn batch post-processing, and Marcus charge-transfer kinetics.",
+  "license": "MIT",
+  "author": "yangdw2024",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "bin": {
+    "hpc-quantchem-workflow": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "bin/cli.mjs",
+    "locale/*.json",
+    "docs/DETAIL.md",
+    "icon.svg",
+    "SKILL.md",
+    "references",
+    "scripts",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis-plugin",
+    "agent-skill",
+    "hpc",
+    "ssh",
+    "sge",
+    "slurm",
+    "pbs",
+    "quantum-chemistry",
+    "gaussian",
+    "multiwfn",
+    "marcus",
+    "opv"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yangdw2024/hpc-quantchem-workflow.git"
+  },
+  "homepage": "https://github.com/yangdw2024/hpc-quantchem-workflow#readme",
+  "bugs": {
+    "url": "https://github.com/yangdw2024/hpc-quantchem-workflow/issues"
+  },
+  "engines": {
+    "node": ">=18.18.0",
+    "dsh": ">=0.2.0-0 <0.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

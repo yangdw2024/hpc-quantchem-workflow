@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "SSH 超算量化与光电工作流",
+    "description": "零硬编码跨平台 SSH 超算（SGE / Slurm / PBS）与量化/有机光电技能套件：覆盖 Gaussian 16、Multiwfn 11 项队列批处理与 Marcus 速率计算。",
+    "detail": "docs/DETAIL.md"
+  }
+}

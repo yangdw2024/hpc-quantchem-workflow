@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "HPC quantchem workflow",
+    "description": "Zero-hardcoding skill and scripts for SSH HPC clusters (SGE, Slurm, PBS), Gaussian 16, Multiwfn batch post-processing, and Marcus charge-transfer kinetics.",
+    "detail": "docs/DETAIL.md"
+  }
+}

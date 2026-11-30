@@ -3,6 +3,18 @@
 > 零硬编码、跨平台（Windows / macOS / Linux）SSH 高性能计算（HPC）集群接入与量化 / 有机光电计算全流程 AI Agent 技能套件。  
 > Zero-hardcoding AI Agent skill & CLI workflow toolkit for SSH HPC clusters (SGE / Slurm / PBS), Gaussian 16, Multiwfn, and Marcus charge-transfer kinetics.
 
+
+## 一键快速安装 / Quick Install
+
+| 使用场景 | 一行命令（复制即用） |
+|---|---|
+| **DeepSeek Harness (DSH) 原生插件（推荐）** | `dsh plugin add @yangdw2024/hpc-quantchem-workflow`（或在插件市场搜索 `hpc-quantchem-workflow` 一键安装） |
+| **全 AI Agent 一键安装（DSH / Claude Code / Codex / Cursor / Antigravity）** | `npx -y @yangdw2024/hpc-quantchem-workflow`（支持 `--all` / `status` / `uninstall`） |
+| **skills.sh 生态** | `npx skills add yangdw2024/hpc-quantchem-workflow` |
+| **Windows 无 Node.js 一键脚本** | `irm https://raw.githubusercontent.com/yangdw2024/hpc-quantchem-workflow/main/scripts/install.ps1 \| iex` |
+| **macOS / Linux 无 Node.js 一键脚本** | `curl -fsSL https://raw.githubusercontent.com/yangdw2024/hpc-quantchem-workflow/main/scripts/install.sh \| bash` |
+| **离线压缩包** | 前往 [GitHub Releases](https://github.com/yangdw2024/hpc-quantchem-workflow/releases/latest) 下载 `hpc-quantchem-workflow-v1.0.0.zip` 解压到对应 Agent 的 `skills/` 目录 |
+
 ---
 
 ## 核心特性 / Features
