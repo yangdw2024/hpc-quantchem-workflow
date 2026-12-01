@@ -34,5 +34,5 @@ jobs:
         run: |
           node --check index.js
           node --check bin/cli.js
-          node -e "for (const f of ['package.json','locale/en-US.json','locale/zh-CN.json']) JSON.parse(require('fs').readFileSync(f,'utf8'));"
+          node -e "const fs=require('fs'); JSON.parse(fs.readFileSync('package.json','utf8')); for (const f of fs.readdirSync('locale').filter(x=>x.endsWith('.json'))) JSON.parse(fs.readFileSync('locale/'+f,'utf8'));"
           npm pack --dry-run
