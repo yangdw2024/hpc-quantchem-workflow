@@ -1,0 +1,12 @@
+ Entering Gaussian System, Link 0=g16
+ #p b3lyp/6-31G(d) em=gd3bj nosymm pop=full iop(3/33=1)
+
+ *** Overlap ***
+                1             2
+      1  0.100000D+01
+      2  0.250000D+00  0.100000D+01
+
+ SCF Done:  E(RB3LYP) =  -764.31200000     A.U. after   12 cycles
+ Alpha  occ. eigenvalues --   -0.31200  -0.21400  -0.21000
+ Alpha virt. eigenvalues --   -0.08500  -0.08000   0.04500
+ Normal termination of Gaussian 16 at Tue Nov 10 13:10:00 2026.

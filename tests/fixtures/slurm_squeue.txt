@@ -1,0 +1,4 @@
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+            482101   compute molA_tdd researcher01  R    1:23:45      1 node03
+            482102   compute molB_opt researcher01 PD       0:00      1 (Resources)
+            482103   gpu_q   md_prod  user_b       CG    0:12:01      1 node07

@@ -1,0 +1,17 @@
+Sample molecule fchk fixture
+SP        RB3LYP                                                      6-31G(d)
+Number of atoms                            I                4
+Charge                                     I                0
+Multiplicity                               I                1
+Number of alpha electrons                  I                8
+SCF Energy                                 R     -1.500000000000000E+02
+Atomic numbers                             I   N=           4
+           6           6           8           1
+Current cartesian coordinates              R   N=          12
+  0.00000000E+00  0.00000000E+00  0.00000000E+00  2.00000000E+00  0.00000000E+00  0.00000000E+00
+  0.00000000E+00  4.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00  1.00000000E+00
+Alpha Orbital Energies                     R   N=          10
+ -1.00000000E+01 -5.00000000E+00 -1.00000000E+00 -5.00000000E-01 -4.00000000E-01
+ -3.00000000E-01 -2.50000000E-01 -2.00000000E-01 -1.00000000E-01  5.00000000E-02
+Dipole Moment                              R   N=           3
+  1.00000000E+00  0.00000000E+00  0.00000000E+00

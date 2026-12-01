@@ -1,0 +1,9 @@
+NodeName=node01 Arch=x86_64 CoresPerSocket=32
+   CPUAlloc=16 CPUTot=64 CPULoad=15.98
+   RealMemory=256000 AllocMem=65536 FreeMem=190000 Sockets=2 Boards=1
+   State=MIXED ThreadsPerCore=1 TmpDisk=400000
+
+NodeName=node02 Arch=x86_64 CoresPerSocket=32
+   CPUAlloc=64 CPUTot=64 CPULoad=63.80
+   RealMemory=256000 AllocMem=245760 FreeMem=12000 Sockets=2 Boards=1
+   State=ALLOCATED ThreadsPerCore=1 TmpDisk=400000

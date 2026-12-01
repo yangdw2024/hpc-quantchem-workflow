@@ -1,0 +1,8 @@
+ Entering Gaussian System, Link 0=g16
+ #p opt freq b3lyp/6-31G(d)
+
+ SCF Done:  E(RB3LYP) =  -382.13991100     A.U. after   20 cycles
+ Optimization stopped.
+    -- Number of steps exceeded,  NStep=  60
+ Error termination request processed by link 9999.
+ Error termination via Lnk1e in /opt/soft/g16/l9999.exe at Tue Nov 10 11:03:45 2026.

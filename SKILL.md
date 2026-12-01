@@ -94,21 +94,35 @@ python3 scripts/gen_g16_workflow.py --type reorg --xyz mol.xyz --carrier hole --
 python3 scripts/gen_g16_workflow.py --type coupling --xyz dimer.xyz --split 42 --func b3lyp --basis "6-31G(d)"
 ```
 
-### 3.4 激发态、四点重组能与 Marcus 速率后处理（`scripts/calc_ct_marcus.py`）
+### 3.4 激发态、Opt/Freq 诊断、四点重组能、二聚体耦合与 Marcus 速率后处理（`scripts/calc_ct_marcus.py`）
 ```bash
+# 解析 Opt/Freq 收敛、虚频与 Link 报错诊断（l9999/l502/l301/l103/l913）
+python3 scripts/calc_ct_marcus.py optfreq mol_optfreq.log
+
 # 解析 TD-DFT 激发能、波长、振子强度 f、跃迁电偶极矩 (Debye) 与主要轨道跃迁
 python3 scripts/calc_ct_marcus.py tddft mol_tddft.log
 
 # 从 4 个 .log 自动计算内重组能 λ1、λ2、λ_in (eV / meV)
 python3 scripts/calc_ct_marcus.py reorg --e0-q0 1.log --eion-q0 2.log --eion-qion 3.log --e0-qion 4.log
 
+# 校验二聚体耦合 .log (nosymm/pop=full/iop(3/33=1)) 并给出 ESID 耦合估算
+python3 scripts/calc_ct_marcus.py coupling dimerAB.log
+
 # 半经典 Marcus 公式计算电荷转移速率 k_CT / 电荷复合速率 k_CR 与寿命 τ
 python3 scripts/calc_ct_marcus.py marcus --V 15.2 --lam-in 0.25 --lam-out 0.30 --dG -0.45 --T 298.15
+
+# 解析 Multiwfn_noGUI 输出（ESP / ADCH / MPP / Hole-Electron）
+python3 scripts/calc_ct_marcus.py multiwfn mwfn_esp.out
 ```
+
+### 3.5 调度器队列解析与登录节点安全守卫（`scripts/hpc_sched_guard.py`）
+- 统一解析 SGE（`qstat`/`qhost`）、Slurm（`squeue`/`sinfo`/`scontrol show node`）与 PBS（`qstat`/`pbsnodes`）输出，并在 `mwfn_suite.sh --scheduler local` 时自动阻断在 `login*`/`head*`/`mu*` 等登录节点误跑重计算（仅个人工作站可显式传 `--allow-login-node`）。
 
 ---
 
-## 4. 配套参考文档
+## 4. 配套参考文档与协同边界
 
 - `references/ssh-onboarding.md`：跨系统（Windows/macOS/Linux）SSH 密钥生成、`~/.ssh/config` 写法、安全追加 `authorized_keys`、撤销权限与故障排查。
 - `references/scheduler-cheatsheet.md`：SGE / Slurm / PBS 常用命令对照表、登录节点保护清单、Multiwfn `settings.ini` 与 `formchk` 避坑指南。
+- `docs/REPLAY_CASE_STUDY.md`：脱敏全链路运行回放案例。
+- **与 `hpc-web-copilot` 的边界**：本技能负责 **SSH 直连多调度器集群**及**全套 Gaussian / Multiwfn / Marcus 解析与计算内核**；若目标集群屏蔽 22 端口仅开放网页终端（KKVIEW / AC Console / Open OnDemand），请协同使用 `hpc-web-copilot`（其通过 `qc_workflow_bridge.py` 复用本技能解析逻辑，不重复维护）。

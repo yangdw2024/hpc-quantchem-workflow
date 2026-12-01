@@ -1,0 +1,4 @@
+PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
+compute*     up 30-00:00:0      4   mix  node[01-04]
+gpu_q        up  7-00:00:0      2   idle node[05-06]
+debug        up    2:00:00      1   down node07

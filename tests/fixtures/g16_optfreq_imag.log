@@ -1,0 +1,10 @@
+ Entering Gaussian System, Link 0=g16
+ #p opt freq b3lyp/6-31G(d)
+
+ SCF Done:  E(RB3LYP) =  -382.14001234     A.U. after   14 cycles
+ Optimization completed.
+ Frequencies --   -42.3100               115.4000               280.1200
+ Zero-point correction=                           0.111200 (Hartree/Particle)
+ Thermal correction to Gibbs Free Energy=         0.081500
+ Sum of electronic and thermal Free Energies=          -382.058512
+ Normal termination of Gaussian 16 at Tue Nov 10 10:22:18 2026.

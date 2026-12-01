@@ -34,6 +34,7 @@ scp -o BatchMode=yes \
   "${HOST}:${REMOTE_BASE}/workflows/"
 
 echo "[3/3] 在远端生成 17 个独立快捷脚本并校验语法"
+# shellcheck disable=SC2029
 ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST" "REMOTE_BASE='${REMOTE_BASE}' bash -s" <<'REMOTE_EOF'
 set -e
 WF="${REMOTE_BASE}/workflows"
@@ -51,7 +52,9 @@ set -euo pipefail
 [ \$# -lt 1 ] && { echo "用法: \$0 <mol.fchk> [核数,默认8] [--dry-run]"; exit 1; }
 WFN="\$1"; N="\${2:-8}"; DRY="\${3:-}"
 [ "\$N" = "--dry-run" ] && { DRY="--dry-run"; N=8; }
-exec "${WF}/mwfn_suite.sh" --task esp --wfn "\$WFN" --nproc "\$N" \${DRY:+\$DRY}
+ARGS=(--task esp --wfn "\$WFN" --nproc "\$N")
+[ -n "\$DRY" ] && ARGS+=("\$DRY")
+exec "${WF}/mwfn_suite.sh" "\${ARGS[@]}"
 EOF
 
 cat > "$DIR/run_rdg.sh" <<EOF
@@ -61,7 +64,9 @@ set -euo pipefail
 WFN="\$1"; GRID="\${2:-2}"; N="\${3:-8}"; DRY="\${4:-}"
 [ "\$GRID" = "--dry-run" ] && { DRY="--dry-run"; GRID=2; N=8; }
 [ "\$N" = "--dry-run" ] && { DRY="--dry-run"; N=8; }
-exec "${WF}/mwfn_suite.sh" --task rdg --wfn "\$WFN" --grid "\$GRID" --nproc "\$N" \${DRY:+\$DRY}
+ARGS=(--task rdg --wfn "\$WFN" --grid "\$GRID" --nproc "\$N")
+[ -n "\$DRY" ] && ARGS+=("\$DRY")
+exec "${WF}/mwfn_suite.sh" "\${ARGS[@]}"
 EOF
 
 cat > "$DIR/run_homo_lumo.sh" <<EOF
@@ -72,7 +77,9 @@ WFN="\$1"; ORBS="\${2:-h,l}"; GRID="\${3:-2}"; N="\${4:-8}"; DRY="\${5:-}"
 [ "\$ORBS" = "--dry-run" ] && { DRY="--dry-run"; ORBS="h,l"; GRID=2; N=8; }
 [ "\$GRID" = "--dry-run" ] && { DRY="--dry-run"; GRID=2; N=8; }
 [ "\$N" = "--dry-run" ] && { DRY="--dry-run"; N=8; }
-exec "${WF}/mwfn_suite.sh" --task orbital --wfn "\$WFN" --orbitals "\$ORBS" --grid "\$GRID" --nproc "\$N" \${DRY:+\$DRY}
+ARGS=(--task orbital --wfn "\$WFN" --orbitals "\$ORBS" --grid "\$GRID" --nproc "\$N")
+[ -n "\$DRY" ] && ARGS+=("\$DRY")
+exec "${WF}/mwfn_suite.sh" "\${ARGS[@]}"
 EOF
 
 for t in adch hirshfeld mayer; do
@@ -82,7 +89,9 @@ set -euo pipefail
 [ \$# -lt 1 ] && { echo "用法: \$0 <mol.fchk> [核数,默认8] [--dry-run]"; exit 1; }
 WFN="\$1"; N="\${2:-8}"; DRY="\${3:-}"
 [ "\$N" = "--dry-run" ] && { DRY="--dry-run"; N=8; }
-exec "${WF}/mwfn_suite.sh" --task ${t} --wfn "\$WFN" --nproc "\$N" \${DRY:+\$DRY}
+ARGS=(--task ${t} --wfn "\$WFN" --nproc "\$N")
+[ -n "\$DRY" ] && ARGS+=("\$DRY")
+exec "${WF}/mwfn_suite.sh" "\${ARGS[@]}"
 EOF
 done
 
@@ -93,7 +102,9 @@ set -euo pipefail
 WFN="\$1"; ATOMS="\${2:-a}"; N="\${3:-4}"; DRY="\${4:-}"
 [ "\$ATOMS" = "--dry-run" ] && { DRY="--dry-run"; ATOMS="a"; N=4; }
 [ "\$N" = "--dry-run" ] && { DRY="--dry-run"; N=4; }
-exec "${WF}/mwfn_suite.sh" --task mpp --wfn "\$WFN" --atoms "\$ATOMS" --nproc "\$N" \${DRY:+\$DRY}
+ARGS=(--task mpp --wfn "\$WFN" --atoms "\$ATOMS" --nproc "\$N")
+[ -n "\$DRY" ] && ARGS+=("\$DRY")
+exec "${WF}/mwfn_suite.sh" "\${ARGS[@]}"
 EOF
 
 cat > "$DIR/get_fch_props.sh" <<EOF
@@ -113,7 +124,9 @@ cat > "$DIR/gen_tddft.sh" <<EOF
 set -euo pipefail
 [ \$# -lt 1 ] && { echo "用法: \$0 <mol.xyz> [泛函,默认cam-b3lyp] [基组,默认def2SVP] [溶剂,可选]"; exit 1; }
 XYZ="\$1"; FUNC="\${2:-cam-b3lyp}"; BASIS="\${3:-def2SVP}"; SOLV="\${4:-}"
-exec python3 "${WF}/gen_g16_workflow.py" --type tddft --xyz "\$XYZ" --func "\$FUNC" --basis "\$BASIS" \${SOLV:+--solvent "\$SOLV"}
+ARGS=(--type tddft --xyz "\$XYZ" --func "\$FUNC" --basis "\$BASIS")
+[ -n "\$SOLV" ] && ARGS+=(--solvent "\$SOLV")
+exec python3 "${WF}/gen_g16_workflow.py" "\${ARGS[@]}"
 EOF
 
 cat > "$DIR/parse_tddft.sh" <<EOF
@@ -130,7 +143,9 @@ set -euo pipefail
 WFN="\$1"; TDLOG="\$2"; ST="\${3:-1}"; N="\${4:-8}"; DRY="\${5:-}"
 [ "\$ST" = "--dry-run" ] && { DRY="--dry-run"; ST=1; N=8; }
 [ "\$N" = "--dry-run" ] && { DRY="--dry-run"; N=8; }
-exec "${WF}/mwfn_suite.sh" --task hole_elec --wfn "\$WFN" --tdlog "\$TDLOG" --state "\$ST" --nproc "\$N" \${DRY:+\$DRY}
+ARGS=(--task hole_elec --wfn "\$WFN" --tdlog "\$TDLOG" --state "\$ST" --nproc "\$N")
+[ -n "\$DRY" ] && ARGS+=("\$DRY")
+exec "${WF}/mwfn_suite.sh" "\${ARGS[@]}"
 EOF
 
 cat > "$DIR/run_nto.sh" <<EOF
@@ -140,7 +155,9 @@ set -euo pipefail
 WFN="\$1"; TDLOG="\$2"; ST="\${3:-1}"; N="\${4:-8}"; DRY="\${5:-}"
 [ "\$ST" = "--dry-run" ] && { DRY="--dry-run"; ST=1; N=8; }
 [ "\$N" = "--dry-run" ] && { DRY="--dry-run"; N=8; }
-exec "${WF}/mwfn_suite.sh" --task nto --wfn "\$WFN" --tdlog "\$TDLOG" --state "\$ST" --nproc "\$N" \${DRY:+\$DRY}
+ARGS=(--task nto --wfn "\$WFN" --tdlog "\$TDLOG" --state "\$ST" --nproc "\$N")
+[ -n "\$DRY" ] && ARGS+=("\$DRY")
+exec "${WF}/mwfn_suite.sh" "\${ARGS[@]}"
 EOF
 
 cat > "$DIR/run_tdm.sh" <<EOF
@@ -149,7 +166,9 @@ set -euo pipefail
 [ \$# -lt 2 ] && { echo "用法: \$0 <td.fchk> <td.log> [核数,默认8] [--dry-run]"; exit 1; }
 WFN="\$1"; TDLOG="\$2"; N="\${3:-8}"; DRY="\${4:-}"
 [ "\$N" = "--dry-run" ] && { DRY="--dry-run"; N=8; }
-exec "${WF}/mwfn_suite.sh" --task tdm --wfn "\$WFN" --tdlog "\$TDLOG" --nproc "\$N" \${DRY:+\$DRY}
+ARGS=(--task tdm --wfn "\$WFN" --tdlog "\$TDLOG" --nproc "\$N")
+[ -n "\$DRY" ] && ARGS+=("\$DRY")
+exec "${WF}/mwfn_suite.sh" "\${ARGS[@]}"
 EOF
 
 cat > "$DIR/gen_reorg.sh" <<EOF
@@ -184,7 +203,8 @@ chmod +x "$DIR"/*.sh
 bash -n "$WF/mwfn_suite.sh"
 for s in "$DIR"/*.sh; do bash -n "$s"; done
 python3 -m py_compile "$WF"/*.py
-echo "DEPLOY_VERIFIED_OK (standalone=$(ls -1 "$DIR"/*.sh | wc -l))"
+set -- "$DIR"/*.sh
+echo "DEPLOY_VERIFIED_OK (standalone=$#)"
 REMOTE_EOF
 
 echo ""

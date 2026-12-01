@@ -8,7 +8,7 @@ on:
 
 jobs:
   validate:
-    name: Shell, Python & DSH Bundle Validation
+    name: ShellCheck, Python & DSH Bundle CI
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,18 +18,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Bash syntax & ShellCheck (errors)
+      - name: Bash syntax & ShellCheck
         run: |
           for f in scripts/*.sh; do
             bash -n "$f"
           done
-          shellcheck -S error scripts/*.sh
-      - name: Python syntax & CLI smoke check
+          shellcheck -x -S warning scripts/*.sh
+      - name: Python syntax, lint & offline pytest suite
         run: |
+          python -m pip install --upgrade pip pytest ruff
           python -m py_compile scripts/*.py
+          ruff check scripts tests
           python scripts/calc_ct_marcus.py --help
           python scripts/gen_g16_workflow.py --help
           python scripts/parse_fch_props.py --help
+          python scripts/hpc_sched_guard.py --help
+          pytest -v tests
       - name: Validate JS, locales & npm package
         run: |
           node --check index.js

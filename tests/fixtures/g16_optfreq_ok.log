@@ -1,0 +1,17 @@
+ Entering Gaussian System, Link 0=g16
+ %nprocshared=16
+ %mem=24GB
+ %chk=mol_optfreq.chk
+ #p opt freq b3lyp/6-31G(d) em=gd3bj
+
+ SCF Done:  E(RB3LYP) =  -382.14567890     A.U. after   11 cycles
+ Optimization completed.
+    -- Stationary point found.
+ Harmonic frequencies (cm**-1):
+ Frequencies --    85.1234               142.5678               310.9876
+ Zero-point correction=                           0.112345 (Hartree/Particle)
+ Thermal correction to Energy=                    0.119800
+ Thermal correction to Enthalpy=                  0.120744
+ Thermal correction to Gibbs Free Energy=         0.082100
+ Sum of electronic and thermal Free Energies=          -382.063579
+ Normal termination of Gaussian 16 at Tue Nov 10 10:15:02 2026.

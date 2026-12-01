@@ -1,4 +1,6 @@
 __pycache__/
+.pytest_cache/
+tests/.tmp_work/
 *.py[cod]
 *.log
 *.out
@@ -11,6 +13,8 @@ __pycache__/
 *.slurm
 *.pbs
 *.csv
+!tests/fixtures/**
+!tests/fixtures/*
 .DS_Store
 Thumbs.db
 id_ed25519*

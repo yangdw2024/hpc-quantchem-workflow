@@ -55,7 +55,7 @@ git clone https://github.com/yangdw2024/hpc-quantchem-workflow.git "$env:USERPRO
 
 ---
 
-## 目录结构 / Repository Layout
+- **目录结构 / Repository Layout**
 
 ```text
 hpc-quantchem-workflow/
@@ -63,16 +63,24 @@ hpc-quantchem-workflow/
 ├── README.md                         # 项目说明文档
 ├── LICENSE                           # MIT 开源协议
 ├── .gitignore                        # 忽略计算大文件与 SSH 私钥
-├── .gitattributes                    # 统一 LF 换行符（兼容 Linux HPC）
+├── .gitattributes                    # 统一 LF 换行符与 fixtures 标记
+├── .github/workflows/ci.yml          # ShellCheck + Ruff + Pytest + npm CI
+├── docs/
+│   ├── DETAIL.md                     # DSH 插件详情页
+│   └── REPLAY_CASE_STUDY.md          # 脱敏全链路实机回放案例
 ├── references/
 │   ├── ssh-onboarding.md             # 跨平台 SSH 免密配置与只读环境探测
 │   └── scheduler-cheatsheet.md       # SGE / Slurm / PBS 命令对照与避坑手册
-└── scripts/
-    ├── mwfn_suite.sh                 # Multiwfn 队列化批处理（11 项任务，自动探测调度器）
-    ├── parse_fch_props.py            # 纯 Python 秒读 .fchk/.fch 并批量导出 CSV
-    ├── gen_g16_workflow.py           # Gaussian 16 输入生成（Opt+Freq/TD-DFT/Reorg/Coupling）
-    ├── calc_ct_marcus.py             # TD-DFT / 4 点内重组能 / Marcus 速率后处理
-    └── deploy_to_hpc.sh              # 一键部署到远端 HPC 并生成 17 个独立快捷命令
+├── scripts/
+│   ├── mwfn_suite.sh                 # Multiwfn 队列化批处理（11 项任务 + 登录节点守卫）
+│   ├── parse_fch_props.py            # 纯 Python 秒读 .fchk/.fch 并批量导出 CSV
+│   ├── gen_g16_workflow.py           # Gaussian 16 输入生成（Opt+Freq/TD-DFT/Reorg/Coupling）
+│   ├── calc_ct_marcus.py             # TD-DFT / OptFreq / 重组能 / 耦合 / Marcus / Multiwfn 解析
+│   ├── hpc_sched_guard.py            # SGE / Slurm / PBS 状态解析与登录节点防误跑守卫
+│   └── deploy_to_hpc.sh              # 一键部署到远端 HPC 并生成 17 个独立快捷命令
+└── tests/
+    ├── fixtures/                     # 脱敏 SGE/Slurm/PBS、Gaussian 16 与 Multiwfn 离线样本
+    └── test_*.py                     # 离线回归单测与 Marcus 解析解校验
 ```
 
 ---
@@ -92,21 +100,30 @@ python3 scripts/gen_g16_workflow.py --type tddft --xyz mol.xyz --func cam-b3lyp 
 python3 scripts/gen_g16_workflow.py --type reorg --xyz mol.xyz --carrier hole --func b3lyp --basis "6-311G(d,p)"
 python3 scripts/gen_g16_workflow.py --type coupling --xyz dimer.xyz --split 42 --func b3lyp --basis "6-31G(d)"
 
-# 4. 后处理：TD-DFT 解析 / 重组能 / Marcus 速率
+# 4. 后处理：OptFreq 诊断 / TD-DFT 解析 / 重组能 / 二聚体耦合 / Marcus 速率 / Multiwfn
+python3 scripts/calc_ct_marcus.py optfreq mol_optfreq.log
 python3 scripts/calc_ct_marcus.py tddft mol_tddft.log
 python3 scripts/calc_ct_marcus.py reorg --e0-q0 1.log --eion-q0 2.log --eion-qion 3.log --e0-qion 4.log
+python3 scripts/calc_ct_marcus.py coupling dimerAB.log
 python3 scripts/calc_ct_marcus.py marcus --V 15.2 --lam-in 0.25 --lam-out 0.30 --dG -0.45 --T 298.15
+python3 scripts/calc_ct_marcus.py multiwfn mwfn_esp.out
 
 # 5. 一键部署到任意已打通 SSH 的 HPC 集群（包含 17 个 standalone 快捷脚本）
 bash scripts/deploy_to_hpc.sh <ssh-host-alias> ~/scripts/qc_kit
 ```
 
+- 完整脱敏实机运行回放见：[docs/REPLAY_CASE_STUDY.md](docs/REPLAY_CASE_STUDY.md)。
+
 ---
 
-## 适用边界说明
+## 协同边界：何时使用 `hpc-quantchem-workflow` vs `hpc-web-copilot`
 
-- **SSH 集群**：适用于允许本地通过 SSH 直连（含校内网/VPN/跳板机）的 SGE / Slurm / PBS 集群及本地 Linux 工作站。
-- **纯 Web 门户集群**（禁止直连 22 端口 SSH 的超算网页终端）：请配合 [hpc-web-copilot](https://github.com/yangdw2024/hpc-web-copilot) 使用。
+| 场景 / 职责 | `hpc-quantchem-workflow`（本仓库） | [`hpc-web-copilot`](https://github.com/yangdw2024/hpc-web-copilot) |
+|---|---|---|
+| **集群接入方式** | **SSH 直连**（含校内网 / VPN / 跳板机）的 SGE / Slurm / PBS 集群及 Linux 工作站 | **禁止 22 端口直连 SSH** 的高校 Web 超算门户（KKVIEW / AC Console / Open OnDemand / Donau / LiCO） |
+| **作业调度与安全** | `mwfn_suite.sh` 多调度器生成 + `hpc_sched_guard.py` 登录节点防误跑守卫 | 持久化 CDP 浏览器 + `xterm.js` 分片粘贴 + `ALLOWED_WORKDIR` / `EXCLUDE_NODES` / `/tmp` 暂存护栏 |
+| **多软件提交** | Multiwfn 11 项批处理 + Gaussian 16 输入生成 | Gaussian 16 / ORCA / GROMACS / VASP / CP2K / LAMMPS 统一 Slurm 提交与透视 |
+| **Gaussian / Multiwfn / Marcus 解析内核** | **唯一权威实现（Single Source of Truth）**：`calc_ct_marcus.py`、`parse_fch_props.py`、`gen_g16_workflow.py` | 不重复实现，通过 `scripts/qc_workflow_bridge.py` 直接委托调用本仓库脚本 |
 
 ---
 

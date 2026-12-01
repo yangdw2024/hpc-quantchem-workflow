@@ -1,0 +1,10 @@
+compute01
+     state = job-exclusive
+     np = 32
+     ntype = cluster
+     jobs = 0/90123.pbshead, 1/90123.pbshead
+
+compute02
+     state = free
+     np = 32
+     ntype = cluster

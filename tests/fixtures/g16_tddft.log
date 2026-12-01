@@ -1,0 +1,21 @@
+ Entering Gaussian System, Link 0=g16
+ #p cam-b3lyp/def2SVP td=(direct,nstates=6) iop(9/40=4)
+
+ SCF Done:  E(RCAM-B3LYP) =  -512.34567890     A.U. after   12 cycles
+ Ground to excited state transition electric dipole moments (Au):
+       state          X           Y           Z        Dip. S.      Osc.
+         1         2.0000      0.0000      0.0000      4.0000      0.7500
+         2         0.0000      0.5000      0.0000      0.2500      0.0450
+ Ground to excited state transition velocity dipole moments (Au):
+       state          X           Y           Z        Dip. S.      Osc.
+
+ Excitation energies and oscillator strengths:
+
+ Excited State   1:      Singlet-A      2.5000 eV  495.94 nm  f=0.7500  <S**2>=0.000
+      45 -> 46         0.68000
+      44 -> 47        -0.12000
+
+ Excited State   2:      Singlet-A      3.1000 eV  399.95 nm  f=0.0450  <S**2>=0.000
+      44 -> 46         0.65000
+ SavETr:  write IOpg ...
+ Normal termination of Gaussian 16 at Tue Nov 10 12:00:00 2026.

@@ -1,0 +1,5 @@
+HOSTNAME                ARCH         NCPU NSOC NCOR NTHR  LOAD  MEMTOT  MEMUSE  SWAPTO  SWAPUS
+----------------------------------------------------------------------------------------------
+global                  -               -    -    -    -     -       -       -       -       -
+compute-0-1.local       lx-amd64       32    2   16   32 16.04  125.8G   18.2G    4.0G     0.0
+compute-0-2.local       lx-amd64       64    2   32   64  0.12  251.5G    3.1G    4.0G     0.0
