@@ -18,12 +18,17 @@ import hpc_sched_guard as sg
 
 def _find_bash() -> str | None:
     if os.name == "nt":
-        for cand in (
-            r"C:\Program Files\Git\bin\bash.exe",
-            r"C:\Program Files (x86)\Git\bin\bash.exe",
-        ):
-            if Path(cand).is_file():
-                return cand
+        git_exe = shutil.which("git")
+        if git_exe:
+            cand = Path(git_exe).resolve().parents[1] / "bin" / "bash.exe"
+            if cand.is_file():
+                return str(cand)
+        for env_key in ("ProgramFiles", "ProgramFiles(x86)"):
+            base = os.environ.get(env_key, "")
+            if base:
+                cand = Path(base) / "Git" / "bin" / "bash.exe"
+                if cand.is_file():
+                    return str(cand)
     found = shutil.which("bash")
     if found and os.name == "nt" and "system32" in found.lower():
         return None
