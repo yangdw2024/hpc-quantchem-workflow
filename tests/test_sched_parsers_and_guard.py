@@ -16,8 +16,22 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 import hpc_sched_guard as sg
 
 
+def _find_bash() -> str | None:
+    if os.name == "nt":
+        for cand in (
+            r"C:\Program Files\Git\bin\bash.exe",
+            r"C:\Program Files (x86)\Git\bin\bash.exe",
+        ):
+            if Path(cand).is_file():
+                return cand
+    found = shutil.which("bash")
+    if found and os.name == "nt" and "system32" in found.lower():
+        return None
+    return found
+
+
 def _bash_available() -> bool:
-    bash = shutil.which("bash")
+    bash = _find_bash()
     if not bash:
         return False
     try:
@@ -111,18 +125,20 @@ def test_login_node_guard_matrix():
 
 @pytest.mark.skipif(not _bash_available(), reason="bash subprocess unavailable in current sandbox")
 def test_mwfn_suite_dry_run_and_space_paths_and_guard(work_dir: Path):
+    bash_bin = _find_bash()
+    assert bash_bin is not None
     wfn = work_dir / "my mol.fchk"
     wfn.write_text("dummy fchk", encoding="utf-8")
 
     # Dry-run Slurm with space in filename
     p = subprocess.run(
         [
-            "bash",
-            str(SCRIPTS_DIR / "mwfn_suite.sh"),
+            bash_bin,
+            (SCRIPTS_DIR / "mwfn_suite.sh").as_posix(),
             "--task",
             "esp",
             "--wfn",
-            str(wfn),
+            wfn.as_posix(),
             "--scheduler",
             "slurm",
             "--nproc",
@@ -132,6 +148,8 @@ def test_mwfn_suite_dry_run_and_space_paths_and_guard(work_dir: Path):
         cwd=str(work_dir),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     assert p.returncode == 0, p.stderr + p.stdout
@@ -157,21 +175,23 @@ def test_mwfn_suite_dry_run_and_space_paths_and_guard(work_dir: Path):
 
     p_blk = subprocess.run(
         [
-            "bash",
-            str(SCRIPTS_DIR / "mwfn_suite.sh"),
+            bash_bin,
+            (SCRIPTS_DIR / "mwfn_suite.sh").as_posix(),
             "--task",
             "esp",
             "--wfn",
-            str(wfn),
+            wfn.as_posix(),
             "--scheduler",
             "local",
             "--mwfn-bin",
-            str(mwfn_fake),
+            mwfn_fake.as_posix(),
         ],
         cwd=str(work_dir),
         env=env,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     assert p_blk.returncode != 0
