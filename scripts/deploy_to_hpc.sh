@@ -22,6 +22,15 @@ HOST="$1"
 REMOTE_BASE="${2%/}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
+if [ "$REMOTE_BASE" = "~" ] || [ "${REMOTE_BASE#~/}" != "$REMOTE_BASE" ]; then
+  REMOTE_HOME="$(ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST" 'printf "%s" "$HOME"')"
+  if [ "$REMOTE_BASE" = "~" ]; then
+    REMOTE_BASE="$REMOTE_HOME"
+  else
+    REMOTE_BASE="${REMOTE_HOME}/${REMOTE_BASE#~/}"
+  fi
+fi
+
 echo "[1/3] 在远端 ${HOST} 创建目录: ${REMOTE_BASE}/{workflows,standalone}"
 ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST" "mkdir -p '${REMOTE_BASE}/workflows' '${REMOTE_BASE}/standalone'"
 

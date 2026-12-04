@@ -1,6 +1,6 @@
 {
   "name": "@yangdw2024/hpc-quantchem-workflow",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Zero-hardcoding DSH skill bundle & universal installer for SSH HPC clusters (SGE/Slurm/PBS), Gaussian 16, Multiwfn batch post-processing, and Marcus charge-transfer kinetics.",
   "license": "MIT",
   "author": "yangdw2024",
@@ -13,7 +13,8 @@
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
   },
   "files": [
     "index.js",
@@ -26,7 +27,9 @@
     "references",
     "scripts",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "!**/*__pycache__*/**",
+    "!**/*.py[cod]"
   ],
   "keywords": [
     "dsh",
@@ -55,7 +58,7 @@
   },
   "engines": {
     "node": ">=18.18.0",
-    "dsh": ">=0.2.0-0 <0.3.0"
+    "dsh": ">=0.2.0-0 <0.4.0-0"
   },
   "publishConfig": {
     "access": "public"

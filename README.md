@@ -108,8 +108,8 @@ python3 scripts/calc_ct_marcus.py coupling dimerAB.log
 python3 scripts/calc_ct_marcus.py marcus --V 15.2 --lam-in 0.25 --lam-out 0.30 --dG -0.45 --T 298.15
 python3 scripts/calc_ct_marcus.py multiwfn mwfn_esp.out
 
-# 5. 一键部署到任意已打通 SSH 的 HPC 集群（包含 17 个 standalone 快捷脚本）
-bash scripts/deploy_to_hpc.sh <ssh-host-alias> ~/scripts/qc_kit
+# 5. 一键部署到任意已打通 SSH 的 HPC 集群（包含 17 个 standalone 快捷脚本；建议传入远端绝对路径）
+bash scripts/deploy_to_hpc.sh <ssh-host-alias> /home/<user>/scripts/qc_kit
 ```
 
 - 完整脱敏实机运行回放见：[docs/REPLAY_CASE_STUDY.md](docs/REPLAY_CASE_STUDY.md)。
