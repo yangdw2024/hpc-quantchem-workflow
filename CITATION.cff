@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+type: software
+title: "hpc-quantchem-workflow"
+version: "1.0.2"
+date-released: "2026-12-07"
+license: "MIT"
+repository-code: "https://github.com/yangdw2024/hpc-quantchem-workflow"
+url: "https://github.com/yangdw2024/hpc-quantchem-workflow"
+authors:
+  - family-names: "Yang"
+    given-names: "dw"
+    orcid: "https://orcid.org/0009-0006-6247-4924"
+abstract: "Zero-hardcoding AI Agent skill & CLI toolkit for SSH HPC clusters (SGE/Slurm/PBS), Gaussian 16, Multiwfn, and Marcus charge-transfer kinetics."
+keywords:
+  - "agent-skill"
+  - "gaussian"
+  - "hpc"
+  - "multiwfn"
+  - "quantum-chemistry"
+  - "sge"
+  - "slurm"
+  - "ssh"
