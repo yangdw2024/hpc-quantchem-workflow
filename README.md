@@ -1,5 +1,7 @@
 # hpc-quantchem-workflow
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24932719.svg)](https://doi.org/10.5281/zenodo.24932719)
+
 > 零硬编码、跨平台（Windows / macOS / Linux）SSH 高性能计算（HPC）集群接入与量化 / 有机光电计算全流程 AI Agent 技能套件。  
 > Zero-hardcoding AI Agent skill & CLI workflow toolkit for SSH HPC clusters (SGE / Slurm / PBS), Gaussian 16, Multiwfn, and Marcus charge-transfer kinetics.
 
