@@ -20,7 +20,7 @@ const TARGETS = [
   { id: 'codex', label: 'OpenAI Codex', root: join(HOME, '.codex'), dir: join(HOME, '.codex', 'skills', SKILL_NAME) },
   { id: 'cursor', label: 'Cursor', root: join(HOME, '.cursor'), dir: join(HOME, '.cursor', 'skills', SKILL_NAME) },
   { id: 'agents', label: 'Generic ~/.agents (Antigravity/OpenCode)', root: join(HOME, '.agents'), dir: join(HOME, '.agents', 'skills', SKILL_NAME) },
-  { id: 'antigravity', label: 'Antigravity (~/.gemini)', root: join(HOME, '.gemini', 'antigravity'), dir: join(HOME, '.gemini', 'antigravity', 'skills', SKILL_NAME) },
+  { id: 'antigravity', label: 'Antigravity (~/.gemini/config/skills)', root: join(HOME, '.gemini', 'config'), dir: join(HOME, '.gemini', 'config', 'skills', SKILL_NAME) },
 ]
 
 function printHelp() {
@@ -97,13 +97,18 @@ if (argv.includes('-h') || argv.includes('--help')) {
   printHelp()
   process.exit(0)
 }
+if (argv.includes('-v') || argv.includes('-V') || argv.includes('--version')) {
+  console.log(PKG_JSON.version)
+  process.exit(0)
+}
 
 const cmd = ['install', 'status', 'uninstall', 'path'].includes(argv[0]) ? argv.shift() : 'install'
-const opts = { all: false, dryRun: false, targets: '', dir: '' }
+const opts = { all: false, dryRun: false, json: false, targets: '', dir: '' }
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i]
   if (a === '--all') opts.all = true
   else if (a === '--dry-run') opts.dryRun = true
+  else if (a === '--json') opts.json = true
   else if (a === '--targets' && argv[i + 1]) opts.targets = argv[++i]
   else if (a === '--dir' && argv[i + 1]) opts.dir = argv[++i]
   else {
@@ -114,8 +119,12 @@ for (let i = 0; i < argv.length; i++) {
 }
 
 if (cmd === 'path') {
-  console.log(SKILL_SRC)
+  console.log(opts.json ? JSON.stringify({ ok: true, data: { path: SKILL_SRC } }, null, 2) : SKILL_SRC)
 } else if (cmd === 'status') {
+  if (opts.json) {
+    console.log(JSON.stringify({ ok: true, data: { name: PKG_JSON.name, version: PKG_JSON.version, skill: SKILL_NAME, targets: TARGETS.map(t => ({ id: t.id, installed: existsSync(join(t.dir, 'SKILL.md')), detected: existsSync(t.root), dir: t.dir })) } }, null, 2))
+    process.exit(0)
+  }
   console.log(`${PKG_JSON.name} v${PKG_JSON.version} (skill: ${SKILL_NAME})`)
   for (const t of TARGETS) {
     const installed = existsSync(join(t.dir, 'SKILL.md'))

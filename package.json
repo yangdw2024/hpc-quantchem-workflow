@@ -1,6 +1,6 @@
 {
   "name": "@yangdw2024/hpc-quantchem-workflow",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Zero-hardcoding DSH skill bundle & universal installer for SSH HPC clusters (SGE/Slurm/PBS), Gaussian 16, Multiwfn batch post-processing, and Marcus charge-transfer kinetics.",
   "license": "MIT",
   "author": "yangdw2024",
@@ -67,5 +67,8 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "scripts": {
+    "test": "node --test tests/cli.test.mjs"
   }
 }
