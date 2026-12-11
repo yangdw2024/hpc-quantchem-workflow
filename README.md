@@ -1,6 +1,7 @@
 # hpc-quantchem-workflow
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24932719.svg)](https://doi.org/10.5281/zenodo.24932719)
+[![Release](https://img.shields.io/github/v/release/yangdw2024/hpc-quantchem-workflow?style=flat-square&color=2563eb&label=Release)](https://github.com/yangdw2024/hpc-quantchem-workflow/releases) [![CI](https://img.shields.io/github/actions/workflow/status/yangdw2024/hpc-quantchem-workflow/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/yangdw2024/hpc-quantchem-workflow/actions/workflows/ci.yml) [![Website](https://img.shields.io/badge/Website-Live_Portal-2563eb?style=flat-square&logo=githubpages&logoColor=white)](https://yangdw2024.github.io/hpc-quantchem-workflow/) [![License](https://img.shields.io/github/license/yangdw2024/hpc-quantchem-workflow?style=flat-square)](LICENSE) [![Platform](https://img.shields.io/badge/platform-Windows_%7C_macOS_%7C_Linux-475569?style=flat-square)](https://yangdw2024.github.io/hpc-quantchem-workflow/)
 
 > 零硬编码、跨平台（Windows / macOS / Linux）SSH 高性能计算（HPC）集群接入与量化 / 有机光电计算全流程 AI Agent 技能套件。  
 > Zero-hardcoding AI Agent skill & CLI workflow toolkit for SSH HPC clusters (SGE / Slurm / PBS), Gaussian 16, Multiwfn, and Marcus charge-transfer kinetics.
@@ -132,3 +133,10 @@ bash scripts/deploy_to_hpc.sh <ssh-host-alias> /home/<user>/scripts/qc_kit
 ## License
 
 [MIT](./LICENSE)
+
+---
+
+## Governance & Resources
+
+- **Interactive Website**: [https://yangdw2024.github.io/hpc-quantchem-workflow/](https://yangdw2024.github.io/hpc-quantchem-workflow/)
+- **Trust & Policies**: [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
